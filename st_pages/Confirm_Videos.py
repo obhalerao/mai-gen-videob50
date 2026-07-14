@@ -114,7 +114,7 @@ def update_editor(placeholder, charts_data: Dict, current_index: int, dl_instanc
             page_count = video_info.get('page_count', 1)
             if page_count > 1 and 'p_index' in video_info:
                 page_info = dl_instance.get_video_pages(id)
-                p_index = video_info['p_index']
+                p_index = video_info.get('p_index', 0)
                 with page_info_empty.container(border=False):
                     st.text(f"此视频具有{page_count}个分p，目前确认的分p序号为【{p_index + 1}】，子标题：【{page_info[p_index]['part']}】")
 
@@ -160,7 +160,7 @@ def update_editor(placeholder, charts_data: Dict, current_index: int, dl_instanc
 
         if video_info:
             page_count = video_info.get('page_count', 1)
-            p_index = video_info['p_index'] 
+            p_index = video_info.get('p_index', 0)
             if p_index >= page_count:
                 p_index = page_count - 1  # 重置到最大页数范围内
                 video_info['p_index'] = p_index
